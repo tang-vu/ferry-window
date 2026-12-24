@@ -33,3 +33,10 @@ class Trip(unittest.TestCase):
             trip=json.loads(Path(policy+'-trip.json').read_text())
             self.assertEqual(trip['choice'],policy)
             self.assertTrue(verify(trip,json.loads(Path(policy+'-ledger.json').read_text())))
+
+    def test_sponsored_ledger(self):
+        for route in ('return','both','skip'):
+            data=json.loads(Path(f'funded-{route}.json').read_text())
+            self.assertTrue(verify(data['receipt'],data['ledger']))
+            del data['receipt']['mode']
+            with self.assertRaises(ValueError):verify(data['receipt'],data['ledger'])

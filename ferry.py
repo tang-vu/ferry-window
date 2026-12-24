@@ -81,7 +81,8 @@ def load(key):
 
 def ids(result):
     ops=xdr.TransactionResult.from_xdr(result['result_xdr']).result.results
-    return [o.tr.create_claimable_balance_result.balance_id.to_xdr_bytes().hex() for o in ops[1:]]
+    if len(ops) not in (3,5): raise ValueError('Expected two grant operations')
+    return [o.tr.create_claimable_balance_result.balance_id.to_xdr_bytes().hex() for o in ops[-2:]]
 
 
 def run(filename):
