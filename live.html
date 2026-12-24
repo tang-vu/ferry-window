@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run a crossing · Ferry Window</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://horizon-testnet.stellar.org https://friendbot.stellar.org; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{background:#f5f4ec;color:#0e3244;font:16px/1.45 system-ui,sans-serif;margin:0}main{max-width:940px;margin:auto;padding:25px 20px}
+header,section,.line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:15px;font-weight:750}a{color:inherit}h1{font-size:clamp(38px,6vw,61px);letter-spacing:-.06em;line-height:1.04;margin:35px 0 14px}h2{font-size:18px;margin:5px 0}
+p{max-width:700px;margin:10px 0;color:#395666}small,label{font:700 13px ui-monospace,monospace;letter-spacing:.04em}section,article{border-radius:16px;background:white;padding:22px;margin-top:20px}
+article{background:#cde7eb}select,button,.download{display:block;border-radius:9px;border:1px solid #b4cacb;padding:12px 16px;color:inherit;font:600 15px system-ui;max-width:100%;margin-top:8px}button{background:#ff693b;color:#102c3b;cursor:pointer;border:0}button:disabled{opacity:.6}select{background:white}li{padding:6px 0}li a{font:14px monospace;margin-left:10px}#clock{font-weight:bold;margin:15px 0}#log{padding-left:24px}#download{font-weight:bold}article p{font-size:14px}.line{border-bottom:1px dashed #75959f;padding:10px 0}footer{font-size:14px;margin:22px 0}a{text-underline-offset:4px}
+</style><script defer src="sdk.min.js"></script><script defer src="voyage.js"></script><script defer src="live.js"></script></head>
+<body><main><header><a href="./">← Ferry Window</a><small>LIVE LAB / STELLAR TESTNET</small></header>
+<h1>Send a rider home.<br>Or bring the grant back.</h1>
+<p>Choose which crossings the rider claims. Two disposable accounts will execute the trip on Stellar Testnet. Keep this tab open for about 90 seconds. No personal wallet or real funds.</p>
+<article><small>03.00 TEST XLM · COMPRESSED TIMETABLE</small>
+<div class="line"><b>01 &nbsp; Outbound · 1.25</b><span>Rider 0–44s &nbsp; / &nbsp; Sponsor from 45s</span></div>
+<div class="line"><b>02 &nbsp; Return · 1.75</b><span>Rider 10–54s &nbsp; / &nbsp; Sponsor from 55s</span></div>
+<p>Eligibility uses the ledger close clock. An unused grant stays put until the sponsor claims it. The additional 5 test XLM for the rider account are separate from the travel grant.</p></article>
+<section><div><label for="plan">TRIP PLAN</label><select id="plan"><option value="return">Ride out · recover the return</option><option value="both">Ride both ways</option><option value="skip">Miss both · recover both</option></select></div><button id="run">Run on Testnet →</button></section>
+<p id="forecast"></p>
+<div id="clock" role="status">Ready. This will request Friendbot test funds and submit three test transactions.</div>
+<ol id="log"></ol><a id="download" hidden download="ferry-trip.json">Save public receipt ↓</a>
+<footer>Only public test account IDs and transactions are sent. Test keys stay in memory and are lost on reload. A failed run can leave test balances unclaimed. <a href="./">Open recorded replay</a> · <a href="https://github.com/tang-vu/ferry-window">Source</a></footer>
+</main></body></html>

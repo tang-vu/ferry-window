@@ -6,6 +6,34 @@ A clinic may sponsor a patient's trip to an appointment and back. Sending the wh
 
 [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
 
+## Run your own testnet journey
+
+[Launch the live lab](https://tang-vu.github.io/ferry-window/live.html). Choose a one-way ride, a round trip or a no-show. Run on Testnet creates disposable accounts and submits three transactions using the Stellar JavaScript SDK. Keep the tab open. After confirmation, save the public receipt. No server, keys to enter or real funds. Friendbot, Horizon and a working browser connection are required. The live lab uses shorter windows than the original recorded replay.
+
+| Plan | Rider receives | Sponsor recovers | What happens |
+|---|---:|---:|---|
+| One way | 1.25 | 1.75 | The rider claims outbound. Only the sponsor is eligible for the unused return from +55s. |
+| Both ways | 3.00 | 0.00 | The return opens at +10s. The outbound closes at +45s. |
+| No show | 0.00 | 3.00 | Sponsor submits two recovery transactions after their respective cutoffs. |
+
+On 24 December the same JavaScript journey engine executed a [new issuance](https://horizon-testnet.stellar.org/transactions/fb83d6cff7bb8c915baa9205718a43d184347af21c9aa908b0bf9bcaf9bb3aa5), a [rider claim at +10s](https://horizon-testnet.stellar.org/transactions/df9ecf7285e90b3b44a26e8448f42d2bab916c30709265fbbcc67712d0e6ca89) and [sponsor recovery at +60s](https://horizon-testnet.stellar.org/transactions/96b46c54125c9c7deb44f21e81e3d3bc3a5be2fa5301c26dc301906c494bfc98). A separate Python verifier rebuilds the operations, compares XDR and checks the ledger times, amounts and claimants.
+
+~~~sh
+node --test test_voyage.cjs
+python3 verify_trip.py live-trip.json --archive live-ledger.json
+python3 verify_trip.py live-trip.json
+# Substitute a downloaded receipt from the live lab
+python3 verify_trip.py ferry-trip.json
+~~~
+
+Each run has fresh accounts. The 5 test XLM account bootstrap, reserves and fees are outside the grant. Keys are lost when the page closes. If the tab is interrupted, a disposable test balance can remain unclaimed. The local SDK file is the distributed stellar-sdk.min.js from @stellar/stellar-sdk 17.5.0. See STELLAR-LICENSE.txt. The browser uses the Testnet passphrase and a restrictive destination policy.
+
+## Why a clinic might pilot it
+
+In the US, [NCHS reported](https://www.cdc.gov/nchs/products/databriefs/db490.htm) that 5.7% of adults lacked reliable transportation in 2022. That describes a barrier, not demand for a blockchain product. Start with a community transport coordinator who already issues two independent vouchers. Compare a shadow ledger with their existing process, including partial trips and no-shows. Track missed eligible claims, total unclaimed principal, actual recoveries net of fees, support time and delays. Never withhold a real ride during a trial.
+
+**Illustrative budget.** For 100 identical trips, 15 missed returns and 5 separate no-shows leave 41.25 of 300 test XLM recoverable before costs. This assumes all 25 eligible recoveries are claimed. It excludes bootstrap funding and reserves. An implementation that created a new account per trip at the demo rate would add 500 test XLM, overwhelming the recovery. A pilot needs existing accounts or sponsored wallet onboarding and a non-crypto fallback.
+
 ## What actually settled
 
 | Stellar Testnet | Ledger | Elapsed | Transaction |
