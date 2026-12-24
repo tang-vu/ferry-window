@@ -6,6 +6,22 @@ A clinic may sponsor a patient's trip to an appointment and back. Sending the wh
 
 [Watch the 49-second demo](https://tang-vu.github.io/ferry-window/ferry.mp4) · [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
 
+## Walkthrough in four frames
+
+The original recorded route uses the longer timetable. Open the live lab for the new sponsored version.
+
+![Issue both grants in a single transaction](ferry-window-1.png)
+
+<details><summary>View the remaining steps</summary>
+
+![Inspect the first crossing](ferry-window-2.png)
+
+![Check the return window](ferry-window-3.png)
+
+![Trace the unused balance](ferry-window-4.png)
+
+</details>
+
 ## Zero at boarding
 
 [Inspect the three sponsored trips](https://tang-vu.github.io/ferry-window/live.html#audit) in a browser. Change the itinerary, check the archive, then check the same hashes on Horizon. No wallet, registration or faucet needed for inspection.
