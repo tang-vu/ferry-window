@@ -1,0 +1,29 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "sponsor": "GDBMBTYEJOYWZ6T4V7TFJYTF5STUUXJTA3QBI66VDCTSDDEFVNZKCYS5",
+  "rider": "GD3QNHIEGJNHIZ2WITWFJNJUV7FDQLORUGOBDMUZ7J6B5U4URN6OWGPI",
+  "issued_at": "2026-12-24T07:33:44Z",
+  "issue": "34ee3171888072648739a69fc31bc3df7fc31ced3e5f2c701dc1fe32e5cdb2a3",
+  "balances": [
+    "00000000dc3e9c8878ad09e065e65536e64d3adb3d63fb986a8aa0d766d6aa7a45f74598",
+    "00000000501c239fdfbca7f040b7df100526f0c9a6f8970d52d25efd67409f16e513035a"
+  ],
+  "legs": [
+    [
+      "Outbound",
+      "1.25",
+      0,
+      120
+    ],
+    [
+      "Return",
+      "1.75",
+      65,
+      155
+    ]
+  ],
+  "receipts": [
+    "9a47e3816c8dac03be536be92d22968a74bce09f86ba0a79917488286a88333a",
+    "dec42053b1ddae96a8d8b337beff921b1e733ec2512f5c7beef469544488d637"
+  ]
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry Window · Passage 042</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#0e3244;font:16px/1.48 system-ui,sans-serif}main{max-width:990px;margin:0 auto;padding:24px 24px 46px}
+nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{font-weight:800;border-bottom:2px solid;padding:0 0 16px}nav b{background:#ff6237;color:#122f40;padding:5px 8px;margin-right:8px;border-radius:4px}
+small,.eyebrow,time,footer{font:bold 12px/1.35 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,66px);letter-spacing:-.062em;line-height:1.05;max-width:740px;margin:26px 0 14px}p{max-width:675px;color:#3d5965}
+a{color:inherit;text-underline-offset:4px}button{font:600 14px system-ui;color:inherit;cursor:pointer;background:white;border:1px solid #c0d0ce;border-radius:7px;padding:11px 15px}button:hover{border-color:#12384a}button:disabled{opacity:.6;cursor:default}button[aria-pressed=true],.dark{background:#0e3244;color:white;border-color:#0e3244}
+.tabs{margin:22px 0 12px}.tabs>div{display:flex;gap:5px}.scene{background:#cce6ea;border-radius:16px 16px 0 0;overflow:hidden;position:relative}svg{width:100%;display:block}svg text{font:bold 15px ui-monospace,monospace;fill:#173d4e;letter-spacing:2px}
+.trip{background:white;display:grid;grid-template-columns:1fr 1fr;border-radius:0 0 16px 16px;overflow:hidden}
+article{padding:20px 24px;display:grid;gap:7px}article+article{border-left:2px dashed #d8e0de}article strong{font-size:1.6rem;letter-spacing:-.03em}article small{color:#52707a}.status{padding:6px 10px;border-radius:6px;color:#145d4a;background:#d8f6e6;font-size:14px;font-weight:650}.status.wait{color:#625d4d;background:#f0ebdc}.status.back{color:#893410;background:#ffddce}.line{margin-top:18px;border-radius:14px;padding:20px 24px;background:#102f40;color:white}time{font-size:22px}input{display:block;width:100%;margin:19px 0 15px;accent-color:#ff7349;cursor:pointer}.line button{font-size:12px;background:#214557;color:white;border:1px solid #406373;padding:7px 10px}.line button:hover{background:#426776}.line p{font-size:14px;color:#bee1ed;margin-top:12px}.proof{margin:22px 0 14px}.links{display:flex;gap:18px;font:14px ui-monospace,monospace;flex-wrap:wrap}#notice{font-size:14px;margin-top:12px}footer{border-top:1px solid #b3c6c8;margin-top:24px;padding-top:15px;font-size:11px}
+@media(max-width:620px){main{padding:16px}article{padding:15px}.trip{grid-template-columns:1fr}article+article{border-top:2px dashed #d8e0de;border-left:0}.line{padding:16px}nav small{font-size:10px}svg{min-height:90px}svg text{font-size:22px}}
+</style></head>
+<body><main>
+<nav><span><b>≈</b> Ferry Window</span><small>Stellar Testnet &nbsp; / &nbsp; 042</small></nav>
+<h1>Two crossings.<br>One refundable grant.</h1>
+<p>Give a rider two windows to claim travel funds. When a window closes, the sponsor can reclaim the unused balance. See what happened in one real testnet run.</p>
+<div class="tabs"><div><button id="record" aria-pressed="true">Ledger replay</button><button id="lab" aria-pressed="false">Try a scenario</button></div><small id="mode">24 DEC 2026 · TEST XLM</small></div>
+<div class="scene">
+<svg viewBox="0 0 900 146" role="img" aria-label="Illustration of a ferry route from North Pier to Gull Island">
+<defs><pattern id="waves" width="52" height="22" patternUnits="userSpaceOnUse"><path d="M5 9q4 4 9 0t9 0" fill="none" stroke="#9bcbd8" stroke-width="2"/></pattern></defs>
+<rect width="900" height="146" fill="url(#waves)"/>
+<path fill="#92c7b7" d="M0 0H165L132 26 164 57 115 82 138 123 68 146H0ZM900 0H791L761 20 774 59 734 83 781 113 747 146H900Z"/>
+<path fill="#f4e3be" d="M0 0H127L109 24 123 58 95 78 109 107 41 146H0ZM900 0H812L785 31 799 61 764 85 803 116 786 146H900Z"/>
+<path d="M110 81H769" stroke="#154359" stroke-width="2" stroke-dasharray="7 7"/><g fill="#ff6132" stroke="#fffcf5" stroke-width="4"><circle cx="110" cy="81" r="9"/><circle cx="769" cy="81" r="9"/></g>
+<text x="54" y="49">NORTH PIER</text><text x="843" y="49" text-anchor="end">GULL ISLAND</text>
+<g transform="translate(390 20)"><path fill="#ff6739" d="M49 13h15v28H49z"/><path fill="#fff" d="M19 30h63l18 28H9Z"/><path stroke="#0d374d" stroke-width="8" stroke-dasharray="11 5" d="M25 43h60"/><path fill="#0e3244" d="M0 54h122l-19 20H17Z"/><path stroke="#fff" stroke-width="4" d="M0 79h115m-87 9h59"/></g></svg></div>
+<div class="trip" id="legs" aria-live="polite"></div>
+<section class="line"><div class="row"><label for="clock" class="eyebrow">Time since issue</label><time id="tick"></time></div>
+<input type="range" min="0" max="180" value="70" id="clock" step="1">
+<div class="row" id="jumps"></div><p id="hint"></p></section>
+<div class="row proof"><h2>Ledger receipts</h2><button id="verify" class="dark">Check Horizon ↗</button></div>
+<div class="links" id="links"></div><p id="notice" role="status">Recorded on Stellar Testnet. Use the Python verifier for full operation and predicate checks.</p>
+<footer><a href="https://github.com/tang-vu/ferry-window">Source &amp; CLI</a><span>Demo route · No real funds or tickets</span></footer>
+</main>
+<script>
+const proof={
+  "network": "Test SDF Network ; September 2015",
+  "sponsor": "GDBMBTYEJOYWZ6T4V7TFJYTF5STUUXJTA3QBI66VDCTSDDEFVNZKCYS5",
+  "rider": "GD3QNHIEGJNHIZ2WITWFJNJUV7FDQLORUGOBDMUZ7J6B5U4URN6OWGPI",
+  "issued_at": "2026-12-24T07:33:44Z",
+  "issue": "34ee3171888072648739a69fc31bc3df7fc31ced3e5f2c701dc1fe32e5cdb2a3",
+  "balances": [
+    "00000000dc3e9c8878ad09e065e65536e64d3adb3d63fb986a8aa0d766d6aa7a45f74598",
+    "00000000501c239fdfbca7f040b7df100526f0c9a6f8970d52d25efd67409f16e513035a"
+  ],
+  "legs": [
+    [
+      "Outbound",
+      "1.25",
+      0,
+      120
+    ],
+    [
+      "Return",
+      "1.75",
+      65,
+      155
+    ]
+  ],
+  "receipts": [
+    "9a47e3816c8dac03be536be92d22968a74bce09f86ba0a79917488286a88333a",
+    "dec42053b1ddae96a8d8b337beff921b1e733ec2512f5c7beef469544488d637"
+  ]
+};
+const $=id=>document.getElementById(id), clock=$('clock');
+const historyLog=[{at:15,by:"Rider"},{at:170,by:"Sponsor"}];
+let lab=false, actions=[];
+const events=[[0,'Issue'],[15,'Rider claims'],[65,'Return opens'],[155,'Return expires'],[170,'Recovery']];
+function jump(seconds){clock.value=seconds;render()}
+function mode(v){lab=v;actions=[];clock.min=0;jump(v?0:70)}
+function render(){
+ const t=Number(clock.value);
+ $('record').setAttribute('aria-pressed',!lab);$('lab').setAttribute('aria-pressed',lab);
+ $('tick').textContent='+'+t+'s';
+ $('mode').textContent=lab?'SIMULATION · NO TRANSACTIONS':'24 DEC 2026 · TEST XLM';
+ $('legs').replaceChildren();$('jumps').replaceChildren();
+ proof.legs.forEach(([name,amount,start,end],i)=>{
+  const done=(lab?actions:historyLog)[i],settled=done&&done.at<=t;
+  const who=t<start?null:t<end?'Rider':'Sponsor';
+  const status=settled?(done.by==='Rider'?'Claimed by rider':'Reclaimed by sponsor')+' · +'+done.at+'s':who?who+' can claim':'Locked · opens at +'+start+'s';
+  const card=document.createElement('article');
+  card.innerHTML='<div class="row"><small>0'+(i+1)+' / '+name+'</small><small>['+start+'s, '+end+'s)</small></div><div class="row"><strong>'+amount+' XLM</strong><span class="status '+((settled?done.by:who)==='Sponsor'?'back':!who?'wait':'')+'">'+status+'</span></div>';
+  if(lab&&!settled&&who){const btn=document.createElement('button');btn.textContent=who==='Rider'?'Claim as rider':'Recover as sponsor';btn.onclick=()=>{actions[i]={at:t,by:who};clock.min=t;render()};card.append(btn)}
+  $('legs').append(card);
+ });
+ for(const [sec,label] of events){
+  const btn=document.createElement('button');btn.textContent='+'+sec+'s '+(lab?'':label);btn.disabled=sec<Number(clock.min);btn.onclick=()=>jump(sec);$('jumps').append(btn);
+ }
+ if(lab){const reset=document.createElement('button');reset.textContent='Reset';reset.onclick=()=>mode(true);$('jumps').append(reset)}
+ $('hint').textContent=lab?'Claim a leg or let its window lapse. Time cannot go back past a claim. Reset to start again.':'Drag to replay. At +155s the sponsor becomes eligible. Recovery takes a separate transaction at +170s.';
+}
+const hashes=[proof.issue,...proof.receipts];
+hashes.forEach((hash,i)=>{const a=document.createElement('a');a.href='https://stellar.expert/explorer/testnet/tx/'+hash;a.textContent=['Issue','Rider','Sponsor'][i]+' · '+hash.slice(0,8)+' ↗';a.target='_blank';a.rel='noopener';$('links').append(a)});
+$('verify').onclick=async()=>{
+ $('verify').disabled=true;$('notice').textContent='Looking up the three recorded transactions…';
+ try{
+ const rows=await Promise.all(hashes.map(async hash=>{const res=await fetch('https://horizon-testnet.stellar.org/transactions/'+hash,{signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();return res.json()}));
+ const ok=rows.every((r,i)=>r.hash===hashes[i]&&r.successful===true&&r.source_account===(i===1?proof.rider:proof.sponsor)&&(Date.parse(r.created_at)-Date.parse(proof.issued_at))===[0,15000,170000][i]);
+ $('notice').textContent=ok?'3 / 3 successful. Hashes, accounts and times match Horizon. Use the CLI to inspect predicates.':'A ledger record differs from this replay. Check the receipts.';
+ }catch{$('notice').textContent='Horizon did not return all three transactions. Testnet history can expire. Inspect ledger.json offline.'}
+ finally{$('verify').disabled=false}
+};
+clock.oninput=render;$('record').onclick=()=>mode(false);$('lab').onclick=()=>mode(true);render();
+</script></body></html>
