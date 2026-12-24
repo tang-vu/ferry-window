@@ -26,6 +26,13 @@ python3 verify_trip.py live-trip.json
 python3 verify_trip.py ferry-trip.json
 ~~~
 
+Two additional full runs were executed through the public page. [Both ways](both-trip.json) settled to the rider at +5s and +15s. [No show](skip-trip.json) settled to the sponsor at +50s and +60s. The live lab links all nine transactions. Run the two commands below to check the archived operations offline. collect.py can reconstruct receipts using the three ordered transaction hashes printed by the page.
+
+~~~sh
+python3 verify_trip.py both-trip.json --archive both-ledger.json
+python3 verify_trip.py skip-trip.json --archive skip-ledger.json
+~~~
+
 Each run has fresh accounts. The 5 test XLM account bootstrap, reserves and fees are outside the grant. Keys are lost when the page closes. If the tab is interrupted, a disposable test balance can remain unclaimed. The local SDK file is the distributed stellar-sdk.min.js from @stellar/stellar-sdk 17.5.0. See STELLAR-LICENSE.txt. The browser uses the Testnet passphrase and a restrictive destination policy.
 
 ## Why a clinic might pilot it

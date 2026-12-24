@@ -1,0 +1,26 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "choice": "both",
+  "sponsor": "GBI7GDDVIZ3WWKXL4ZDYQGKZR6L4HRUB4KRL4W3YB5LMQC4YIQP4RBTE",
+  "rider": "GAI66HMNQSGMLKLL433WUFT5V3FPBDMFW5EYNEMS7EPRX2J7H2KYGWKV",
+  "issued_at": "2026-12-24T11:51:24Z",
+  "issue": "70fc6c5dded24071979ee289a87fc8fa8f0822b4a58558af45eb2444bed1be53",
+  "balances": [
+    "000000002180776f4f4dbbc4055a4013277b632c6969e5cc927e1572afcd9a4b8055c740",
+    "0000000013c8e91c4c0f5cebff6f5bf5061ad5b377a111aac79fcad57c522b87c9574705"
+  ],
+  "claims": [
+    {
+      "hash": "31f19ac40fc391f1552bcc2b3717e3acbe53a6cc37cb7fd610de7bd007fc7aab",
+      "ledger": 6417886,
+      "elapsed": 5,
+      "who": "Rider"
+    },
+    {
+      "hash": "cf8c80ffbb9a3fbed4b47797abfc3937a6eb07c0e9767d9701a5f4ae2bc2e6cd",
+      "ledger": 6417888,
+      "elapsed": 15,
+      "who": "Rider"
+    }
+  ]
+}

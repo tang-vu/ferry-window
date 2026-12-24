@@ -27,3 +27,9 @@ class Trip(unittest.TestCase):
     def test_reordered_legs(self):
         self.proof['balances'].reverse()
         with self.assertRaises(ValueError):verify(self.proof,self.records)
+
+    def test_two_rides_and_no_show(self):
+        for policy in ('both','skip'):
+            trip=json.loads(Path(policy+'-trip.json').read_text())
+            self.assertEqual(trip['choice'],policy)
+            self.assertTrue(verify(trip,json.loads(Path(policy+'-ledger.json').read_text())))
