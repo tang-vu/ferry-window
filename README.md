@@ -4,7 +4,7 @@
 
 A clinic may sponsor a patient's trip to an appointment and back. Sending the whole subsidy upfront leaves no way to recover unused funds. With Ferry Window a rider can take one leg without spending the second. Once each deadline passes, the sponsor alone can recover that leg. Both parties can inspect the rules before the trip.
 
-[Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
+[Watch the 49-second demo](https://tang-vu.github.io/ferry-window/ferry.mp4) · [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
 
 ## Run your own testnet journey
 
