@@ -6,13 +6,13 @@ A clinic may sponsor a patient's trip to an appointment and back. Sending the wh
 
 [Watch the 49-second demo](https://tang-vu.github.io/ferry-window/ferry.mp4) · [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
 
-## Walkthrough in four frames
+**Play the crossing** to move through ledger time. Jump between the five claim and expiry milestones, then choose **Try a scenario** to decide which leg to claim. The moving boat illustrates elapsed time. It does not track a rider. The [Testnet lab](https://tang-vu.github.io/ferry-window/live.html) shows the expected split before you submit a test trip.
+
+<details><summary>Original video walkthrough · earlier interface</summary>
 
 The original recorded route uses the longer timetable. Open the live lab for the new sponsored version.
 
 ![Issue both grants in a single transaction](ferry-window-1.png)
-
-<details><summary>View the remaining steps</summary>
 
 ![Inspect the first crossing](ferry-window-2.png)
 
