@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+A clinic pays for a round trip.
+
+00:00:03.000 --> 00:00:05.930
+The patient gets a lift home.
+
+00:00:05.930 --> 00:00:09.420
+What happens to the unused fare?
+
+00:00:09.420 --> 00:00:15.550
+Ferry Window splits the grant into
+two timed balances on Stellar.
+
+00:00:15.550 --> 00:00:21.820
+Fifteen seconds in, the rider claims 1.25 lumens.
+
+00:00:21.820 --> 00:00:24.000
+The return opens later.
+
+00:00:24.000 --> 00:00:26.450
+This time, nobody claims it.
+
+00:00:26.450 --> 00:00:28.220
+Watch the deadline.
+
+00:00:28.220 --> 00:00:33.180
+The sponsor can reclaim the fare,
+but the money hasn’t moved.
+
+00:00:33.180 --> 00:00:38.960
+Fifteen seconds later, a separate transaction
+sends the unused fare back.
+
+00:00:38.960 --> 00:00:44.100
+In the test lab, even a rider starting at zero can participate.
+
+00:00:44.100 --> 00:00:49.000
+Check the receipts against Stellar’s public test network yourself.

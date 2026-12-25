@@ -4,21 +4,19 @@
 
 A clinic may sponsor a patient's trip to an appointment and back. Sending the whole subsidy upfront leaves no way to recover unused funds. With Ferry Window a rider can take one leg without spending the second. Once each deadline passes, the sponsor alone can recover that leg. Both parties can inspect the rules before the trip.
 
-[Watch the 49-second demo](https://tang-vu.github.io/ferry-window/ferry.mp4) · [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
+[Watch the 49-second demo](https://tang-vu.github.io/ferry-window/ferry.mp4?v=b2089966dd) · [English captions](ferry.vtt) · [Open the journey](https://tang-vu.github.io/ferry-window/) or download index.html and open it offline. Drag to +155 seconds, then +170. The distinction is eligibility versus settlement. Switch to **Try a scenario**, claim the outbound leg and skip the return. You can also redeem both or let both expire. This browser simulation never requests a wallet. **Check Horizon** looks up the three recorded transactions and compares hashes, status, source accounts and times.
 
 **Play the crossing** to move through ledger time. Jump between the five claim and expiry milestones, then choose **Try a scenario** to decide which leg to claim. The moving boat illustrates elapsed time. It does not track a rider. The [Testnet lab](https://tang-vu.github.io/ferry-window/live.html) shows the expected split before you submit a test trip.
 
-<details><summary>Original video walkthrough · earlier interface</summary>
+<details><summary>Demo frames · current interface</summary>
 
-The original recorded route uses the longer timetable. Open the live lab for the new sponsored version.
+![Replay the outbound and return grants](ferry-window-1.png)
 
-![Issue both grants in a single transaction](ferry-window-1.png)
+![Inspect the rider claim for 1.25 test XLM](ferry-window-2.png)
 
-![Inspect the first crossing](ferry-window-2.png)
+![See when the sponsor becomes eligible](ferry-window-3.png)
 
-![Check the return window](ferry-window-3.png)
-
-![Trace the unused balance](ferry-window-4.png)
+![Check three transactions against Horizon](ferry-window-4.png)
 
 </details>
 
