@@ -1,6 +1,11 @@
 const pick=id=>document.getElementById(id)
 const menu=pick('plan'),start=pick('run'),clock=pick('clock')
-menu.onchange=()=>pick('forecast').textContent='Expected distribution · '+({return:'Rider 1.25 / sponsor 1.75',both:'Rider 3.00 / sponsor 0.00',skip:'Rider 0.00 / sponsor 3.00'})[menu.value]+' test XLM'
+menu.onchange=()=>{
+ const rider={return:1.25,both:3,skip:0}[menu.value]
+ pick('riderShare').textContent=rider.toFixed(2)
+ pick('backShare').textContent=(3-rider).toFixed(2)
+ pick('distribution').style.width=rider/3*100+'%'
+}
 menu.onchange()
 function log(message,hash,tick){
  clock.textContent=message
