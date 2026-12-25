@@ -1,39 +1,125 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferry Window · Passage 042</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#0e3244;font:16px/1.48 system-ui,sans-serif}main{max-width:990px;margin:0 auto;padding:24px 24px 46px}
-nav,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-nav{font-weight:800;border-bottom:2px solid;padding:0 0 16px}nav b{background:#ff6237;color:#122f40;padding:5px 8px;margin-right:8px;border-radius:4px}
-small,.eyebrow,time,footer{font:bold 12px/1.35 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
-h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,66px);letter-spacing:-.062em;line-height:1.05;max-width:740px;margin:26px 0 14px}p{max-width:675px;color:#3d5965}
-a{color:inherit;text-underline-offset:4px}button{font:600 14px system-ui;color:inherit;cursor:pointer;background:white;border:1px solid #c0d0ce;border-radius:7px;padding:11px 15px}button:hover{border-color:#12384a}button:disabled{opacity:.6;cursor:default}button[aria-pressed=true],.dark{background:#0e3244;color:white;border-color:#0e3244}
-.tabs{margin:22px 0 12px}.tabs>div{display:flex;gap:5px}.scene{background:#cce6ea;border-radius:16px 16px 0 0;overflow:hidden;position:relative}svg{width:100%;display:block}svg text{font:bold 15px ui-monospace,monospace;fill:#173d4e;letter-spacing:2px}
-.trip{background:white;display:grid;grid-template-columns:1fr 1fr;border-radius:0 0 16px 16px;overflow:hidden}
-article{padding:20px 24px;display:grid;gap:7px}article+article{border-left:2px dashed #d8e0de}article strong{font-size:1.6rem;letter-spacing:-.03em}article small{color:#52707a}.status{padding:6px 10px;border-radius:6px;color:#145d4a;background:#d8f6e6;font-size:14px;font-weight:650}.status.wait{color:#625d4d;background:#f0ebdc}.status.back{color:#893410;background:#ffddce}.line{margin-top:18px;border-radius:14px;padding:20px 24px;background:#102f40;color:white}time{font-size:22px}input{display:block;width:100%;margin:19px 0 15px;accent-color:#ff7349;cursor:pointer}.line button{font-size:12px;background:#214557;color:white;border:1px solid #406373;padding:7px 10px}.line button:hover{background:#426776}.line p{font-size:14px;color:#bee1ed;margin-top:12px}.proof{margin:22px 0 14px}.links{display:flex;gap:18px;font:14px ui-monospace,monospace;flex-wrap:wrap}#notice{font-size:14px;margin-top:12px}footer{border-top:1px solid #b3c6c8;margin-top:24px;padding-top:15px;font-size:11px}
-@media(max-width:620px){main{padding:16px}article{padding:15px}.trip{grid-template-columns:1fr}article+article{border-top:2px dashed #d8e0de;border-left:0}.line{padding:16px}nav small{font-size:10px}svg{min-height:90px}svg text{font-size:22px}}
-</style></head>
-<body><main>
-<nav><span><b>≈</b> Ferry Window</span><a href="live.html#audit">Check 3 signed journeys</a><a href="live.html">Run a zero-balance trip →</a></nav>
-<h1>Two crossings.<br>One refundable grant.</h1>
-<p>Give a rider two windows to claim travel funds. When a window closes, the sponsor can reclaim the unused balance. See what happened in one real testnet run.</p>
-<div class="tabs"><div><button id="record" aria-pressed="true">Ledger replay</button><button id="lab" aria-pressed="false">Try a scenario</button></div><small id="mode">24 DEC 2026 · TEST XLM</small></div>
-<div class="scene">
-<svg viewBox="0 0 900 146" role="img" aria-label="Illustration of a ferry route from North Pier to Gull Island">
-<defs><pattern id="waves" width="52" height="22" patternUnits="userSpaceOnUse"><path d="M5 9q4 4 9 0t9 0" fill="none" stroke="#9bcbd8" stroke-width="2"/></pattern></defs>
-<rect width="900" height="146" fill="url(#waves)"/>
-<path fill="#92c7b7" d="M0 0H165L132 26 164 57 115 82 138 123 68 146H0ZM900 0H791L761 20 774 59 734 83 781 113 747 146H900Z"/>
-<path fill="#f4e3be" d="M0 0H127L109 24 123 58 95 78 109 107 41 146H0ZM900 0H812L785 31 799 61 764 85 803 116 786 146H900Z"/>
-<path d="M110 81H769" stroke="#154359" stroke-width="2" stroke-dasharray="7 7"/><g fill="#ff6132" stroke="#fffcf5" stroke-width="4"><circle cx="110" cy="81" r="9"/><circle cx="769" cy="81" r="9"/></g>
-<text x="54" y="49">NORTH PIER</text><text x="843" y="49" text-anchor="end">GULL ISLAND</text>
-<g transform="translate(390 20)"><path fill="#ff6739" d="M49 13h15v28H49z"/><path fill="#fff" d="M19 30h63l18 28H9Z"/><path stroke="#0d374d" stroke-width="8" stroke-dasharray="11 5" d="M25 43h60"/><path fill="#0e3244" d="M0 54h122l-19 20H17Z"/><path stroke="#fff" stroke-width="4" d="M0 79h115m-87 9h59"/></g></svg></div>
+<style>@font-face{font-family:DM;src:url(dm-sans.woff2);font-display:swap;font-weight:100 1000}
+@font-face{font-family:Port;src:url(fraunces.woff2);font-display:swap;font-weight:100 900}
+*{box-sizing:border-box}body{--ink:#102f40;--red:#c23e21;--line:#d7dcd5;--teal:#096759;font:15px/1.5 DM,Arial,sans-serif;background:#f7f6f0;color:var(--ink);margin:0}
+main{width:min(1340px,92%);margin:auto}nav,.row,.switch,footer,.logo,.toplinks,.links,.tool,.control,.route,.leg,.route b,.line,.labctrl,.runlab .stats{display:flex;align-items:center;gap:12px}
+nav,.row,footer,.tool,.line,.labctrl{justify-content:space-between}nav{padding:21px 4px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}.logo{font-weight:850;font-size:23px;letter-spacing:-1.2px;gap:9px}.logo svg{width:40px}
+.toplinks{gap:26px;font-weight:650;font-size:14px}.ink,button,select,.tablink{font:650 14px DM,sans-serif;border:0;background:transparent;border-radius:9px;padding:11px 16px;color:inherit;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
+.ink,.dark,#run,#check{background:var(--ink);color:#fff}.ink:hover,.dark:hover,#run:hover,#check:hover{background:#16556c;text-decoration:none}button:hover,.tablink:hover{background:#e8ece6}button:active{transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #db6029;outline-offset:4px}h1,h2,p{margin:0}
+.poster{border-radius:24px;isolation:isolate;position:relative;overflow:hidden;height:clamp(315px,27vw,397px);background:#aaebe1}
+.vista{width:100%;height:100%;display:block;position:absolute;inset:0}
+.maplabel{position:absolute;left:5%;top:11%;pointer-events:none}
+small,.eyebrow,.tag,label,time,.sectionlabel{letter-spacing:.11em;font-size:11px;font-weight:800;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:10px}.tag:before{content:'';width:26px;height:3px;background:#ea552c}
+h1{font:590 clamp(56px,5.15vw,79px)/.96 Port,Georgia,serif;letter-spacing:-.067em;margin:14px 0}
+h1 span{font-family:DM,Arial;font-size:.74em;display:inline-block;vertical-align:5px;color:#db5029;letter-spacing:-.08em;margin-right:6px}
+.route{position:absolute;inset:auto 4% 5.7%;justify-content:space-between;color:white;font-size:12px;letter-spacing:.08em;font-weight:750;text-transform:uppercase;text-shadow:0 1px 3px #033947}
+.route b{gap:7px}.route b:before,.dot{content:'';width:7px;height:7px;border-radius:50%;background:#fff2c6}
+@keyframes bob{from{transform:translateY(-2px) rotate(-.6deg)}to{transform:translateY(2px) rotate(.6deg)}}@keyframes drift{to{transform:translate(18px,-4px)}}.bob{animation:bob 2s ease-in-out infinite alternate}.birds{animation:drift 6s ease-in-out infinite alternate}
+.tool{margin:26px 0 16px;flex-wrap:wrap}.tool h2,.proof h2,.runlab h2{font:590 clamp(23px,2.18vw,34px)/1.1 Port,Georgia;letter-spacing:-.05em}.tool p,.subtle,p{color:#526771}.tool p{margin-top:5px}.switch{gap:2px;background:#e5e8e2;padding:4px;border-radius:13px}.switch button{font-size:13px;padding:10px 15px}.switch [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #193e461f}
+.control{gap:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:0 4px 10px #1d453905}
+#play{border-radius:50%;height:48px;width:48px;flex-shrink:0;display:grid;place-items:center;background:#f35b32;color:white;padding:0}#play:hover{background:#d6421b;transform:scale(1.05)}
+#play:before{content:'';display:block;margin-left:4px;border-left:13px solid;border-block:9px solid transparent}#play.running:before{width:6px;height:16px;border:solid;border-width:0 4px;margin:0}
+.elapsed{min-width:106px;border-right:1px solid var(--line);padding-right:15px}time{display:block;font-size:23px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em;text-transform:none}.elapsed small{font-size:10px;color:#697981}
+.track{flex:1;min-width:0}#clock[type=range]{margin:5px 0 0;display:block;width:100%;appearance:none;background:linear-gradient(90deg,#f35b32 var(--t),#e7e9e4 var(--t));height:7px;border-radius:5px;cursor:pointer}#clock::-webkit-slider-thumb{appearance:none;background:#f35b32;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 3px white,0 0 0 4px #f35b32}#clock::-moz-range-thumb{background:#f35b32;border:2px solid white;border-radius:50%}
+#jumps{margin-top:12px;gap:2px;flex-wrap:wrap}#jumps button{padding:4px 5px;font-size:12px;color:#596c72}#jumps .on{color:var(--red);background:#fff0e8}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0 12px}.trip article{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.ticketbody{padding:19px 23px}.stub{width:112px;align-self:stretch;display:grid;align-content:center;justify-items:center;gap:9px;border-left:2px dashed #c0d8ce;background:#e1f2e9;border-radius:0 16px 16px 0;color:#125749;position:relative}
+.stub:before,.stub:after{content:'';position:absolute;background:#f7f6f0;border-radius:50%;height:19px;width:19px;left:-10px;top:-10px;border-bottom:1px solid var(--line)}.stub:after{top:auto;bottom:-10px;transform:rotate(180deg)}.trip article:nth-child(2) .stub{background:#ffead9;color:#933721}
+.barcode{height:43px;width:61%;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 6px,currentColor 6px 10px,transparent 10px 13px,currentColor 13px 14px,transparent 14px 18px,currentColor 18px 21px,transparent 21px 24px)}.stub small{font:11px monospace;letter-spacing:.15em}
+.leg{gap:9px;justify-content:space-between;flex-wrap:wrap}.leg small{font-size:11px}.leg small span{color:#76848a}
+.leg strong{font-size:32px;letter-spacing:-.06em;font-weight:680;margin:10px 0 6px;display:block}.leg em{font-style:normal;color:#708083;font-size:15px;letter-spacing:-.01em}
+.status{font-size:12px;font-weight:700;color:var(--teal);background:#e5f5ee;border-radius:20px;padding:5px 10px}.back{color:#a53d23;background:#fff0e5}.wait{color:#4f5b67;background:#edf0f2}.leg .status:before{content:'●';margin-right:6px;font-size:9px}
+.ticketbody p,#hint,#notice,.runlab article p{font-size:13px}.ticketbody button{margin-top:8px;background:var(--ink);color:#fff}
+.proof{margin-top:28px;border-top:1px solid var(--line);padding:22px 0 14px}.links{flex-wrap:wrap;margin-bottom:12px}.links a{padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:650;font-size:13px}
+footer{border-top:1px solid var(--line);font-size:13px;font-weight:650;flex-wrap:wrap;padding:20px 0;margin-top:30px}
+.runlab{padding-bottom:55px}.runlab main{max-width:1080px}.runlab h1{font-size:clamp(40px,5vw,71px);margin-block:30px 18px}.runlab article,.runlab section{border:1px solid var(--line);background:white;padding:24px;border-radius:18px;margin:20px 0}.runlab article:first-of-type{background:#d6efea}.runlab .line{padding:12px 0;border-bottom:1px dashed #92b8b3;flex-wrap:wrap}.runlab article p,.runlab h2{margin-top:12px}.runlab article section{background:#f2f4ef}
+.runlab #clock,#result{margin:14px 0;font-weight:750}.runlab .stats{padding:10px 0;flex-wrap:wrap}.stats div{flex:1;background:#e5f2eb;border-radius:12px;padding:15px}.stats b{display:block;font-size:clamp(19px,3vw,30px);letter-spacing:-1px}.runlab a:not(.logo){text-decoration:underline;text-underline-offset:3px}.runlab select{border:1px solid #bbc9c9;background:white;display:block;max-width:100%;margin-top:6px}.runlab section{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}#audit{scroll-margin:16px}#upload{margin-top:9px;display:block;width:100%}#log a{margin-left:10px}
+@media(max-width:1060px){.stub{width:74px}.ticketbody{padding:15px}.poster{height:29vw;min-height:270px}.maplabel{top:8%}h1{font-size:5.9vw}.tag{font-size:10px}.trip{gap:12px}.toplinks{gap:15px}}
+@media(max-width:800px){main{width:94%}.poster{min-height:0;height:35vw}.maplabel{top:9%;left:4%}.tag{font-size:9px}h1{margin-top:7px}.toplinks a:first-child{display:none}.trip{grid-template-columns:1fr}.tool{gap:14px;margin-top:20px}.control{gap:12px;flex-wrap:wrap;padding:14px}.track{flex:auto;width:100%}.elapsed{border:none}.route{font-size:10px}.ticketbody{padding:16px 19px}.stub{width:95px}.toplinks{font-size:13px}nav{padding-block:14px}.logo{font-size:19px}.logo svg{width:33px}.switch button{padding:10px 12px}}
+@media(max-width:600px){main{width:92%}.toplinks a:not(.ink){display:none}.toplinks .ink{font-size:12px;padding:10px 11px}.poster{height:310px;background:linear-gradient(#bfe8e8,#ffeac6 50%)}.vista{height:76%;width:100%;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 22%)}.maplabel{top:6%;left:6%}h1{font-size:clamp(40px,10vw,58px)}.route{font-size:9px;bottom:4%}.route b:nth-child(2){display:none}.tool p{font-size:14px}.switch{width:100%}.switch button{flex:1}.ticketbody{padding:12px 14px}.stub{width:54px}.stub small{font-size:9px;letter-spacing:0}.leg{gap:4px}.leg strong{font-size:27px}.leg small{font-size:10px}.status{font-size:11px}.trip article{grid-template-columns:minmax(0,1fr) auto}#play{width:39px;height:39px}.control{display:grid;grid-template-columns:44px 1fr auto;gap:10px}.elapsed{min-width:0;padding:0;display:flex;align-items:baseline;gap:7px}.track{grid-column:1/-1}#jumps button{font-size:11px}#jumps button span{display:none}#jumps{margin-top:13px}.proof{flex-wrap:wrap}.runlab nav small{font-size:10px}.runlab article,.runlab section{padding:15px}footer{gap:16px}.runlab footer{display:block}.runlab footer a{margin-left:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<nav><a href="./" class="logo" aria-label="Ferry Window home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fa602e"/><path fill="#fff5df" d="M18 8h4v6h-4zm-7 7h17l3 6H9zM6 23h28l-6 5H12z"/><path fill="none" stroke="#fff5df" stroke-width="2" d="M8 31q3 2 6 0t6 0t6 0t6 0"/></svg>Ferry Window</a><div class="toplinks"><a href="ferry.mp4">Watch demo</a><a href="live.html#audit">Receipt inspector</a><a href="live.html" class="ink">Run on Testnet ↗</a></div></nav>
+<div class="poster"><svg class="vista" viewBox="0 0 1360 410" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Timed crossing from North Pier to the Gull Island lighthouse">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#82D3E4"/><stop offset=".65" stop-color="#FFF1C7"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#F7EFD8"/><stop offset=".53" stop-color="#F8EED5" stop-opacity=".9"/><stop offset="1" stop-color="#fff2d0" stop-opacity="0"/></linearGradient>
+ <linearGradient id="ocean" x2=".2" y2="1"><stop stop-color="#72D6CC"/><stop offset=".48" stop-color="#2EB8BA"/><stop offset="1" stop-color="#097B97"/></linearGradient>
+ <linearGradient id="rock"><stop stop-color="#235967"/><stop offset="1" stop-color="#0C364D"/></linearGradient>
+ <pattern id="windows" width="14" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="10" height="8" rx="1" fill="#16415A"/></pattern>
+ <pattern id="rail" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M0 0V12" stroke="#163d56" stroke-width="2"/></pattern>
+ <g id="tree"><path fill="#114958" d="M0 0l-6-1 4-9h-3l4-8h-2l4-12 4 12H3l4 8H4l4 10Z"/><path d="M0 0v-23l-3 5h2l-4 8h3l-4 9Z" fill="#27746b"/></g>
+ <g id="gull" fill="none" stroke="#153e51" stroke-width="2.7" stroke-linecap="round"><path d="M0 0Q10-2 15 6Q17-3 29-6"/></g>
+ <g id="brine"><path d="M0 1q22-5 44-2l-12 2-8-1-6 2Z" fill="#fff5d6"/></g>
+ <filter id="print"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1360v270H0z"/>
+<circle cx="902" cy="132" r="88" fill="#ffb259"/><circle cx="902" cy="127" r="79" fill="#ff884b"/>
+<g fill="#fff3d6">
+<path d="M520 94q30-9 85-8q6-10 41-9q23-22 53-5q14-5 23 3q68-1 76 6H683l65 4-203 8zM768 133q32-7 53-5l58 2 51-1-21 4h-67l-10 3zM972 60q64-9 91-6q22-19 49-11q32-23 78-12l75 4-104 6-50 11 98 5Z"/>
+</g>
+<path d="M0 0H760V255H0Z" fill="url(#mist)"/>
+<path fill="#93c5bf" d="M357 247l91-31 75-5 93-29 37 3 74-19 57 24 63 4 43-11 34 7 108-45 65-18 102-49 53 9 108-56v225Z"/>
+<path fill="#5eaaa9" d="M330 249l135-27 39 6 70-15 81 8 116-21 29 4 55-2 23 8 126-22 76-13 56-11 224-59v135H330Z"/>
+<path fill="#317e8b" d="M0 204l94 11 55-14 67 13 40-6 92 17 102-8 110 15 86 3 138 10 121-12 60-18 54-7 140-29 201-74v156H0Z"/>
+<path fill="url(#ocean)" d="M0 242h1360v168H0z"/>
+<g opacity=".73"><use href="#brine" transform="translate(1069 351) scale(2.7 0.7)" opacity=".7"/><use href="#brine" transform="translate(593 289) scale(2.6 1.4)" opacity=".6"/><use href="#brine" transform="translate(225 251) scale(0.9 0.9)" opacity=".8"/><use href="#brine" transform="translate(516 373) scale(2.7 0.8)" opacity=".8"/><use href="#brine" transform="translate(281 386) scale(0.3 0.5)" opacity=".5"/><use href="#brine" transform="translate(309 381) scale(1.9 1.3)" opacity=".5"/><use href="#brine" transform="translate(677 383) scale(0.5 1.4)" opacity=".3"/><use href="#brine" transform="translate(633 349) scale(0.4 1.1)" opacity=".9"/><use href="#brine" transform="translate(1311 398) scale(0.6 1.3)" opacity=".8"/><use href="#brine" transform="translate(1036 331) scale(0.2 0.9)" opacity=".7"/><use href="#brine" transform="translate(1170 258) scale(3.0 1.4)" opacity=".7"/><use href="#brine" transform="translate(103 367) scale(1.3 1.2)" opacity=".2"/><use href="#brine" transform="translate(830 306) scale(0.5 1.1)" opacity=".5"/><use href="#brine" transform="translate(509 379) scale(3.2 0.8)" opacity=".2"/><use href="#brine" transform="translate(547 261) scale(2.7 0.7)" opacity=".5"/><use href="#brine" transform="translate(1236 387) scale(1.9 1.1)" opacity=".4"/><use href="#brine" transform="translate(512 323) scale(3.1 0.8)" opacity=".7"/><use href="#brine" transform="translate(349 330) scale(0.5 1.2)" opacity=".6"/><use href="#brine" transform="translate(686 247) scale(0.3 0.8)" opacity=".2"/><use href="#brine" transform="translate(956 314) scale(1.7 1.3)" opacity=".2"/><use href="#brine" transform="translate(406 324) scale(1.0 0.4)" opacity=".9"/><use href="#brine" transform="translate(42 403) scale(2.0 1.1)" opacity=".4"/><use href="#brine" transform="translate(825 369) scale(2.5 1.2)" opacity=".8"/><use href="#brine" transform="translate(375 295) scale(1.0 0.5)" opacity=".3"/><use href="#brine" transform="translate(434 257) scale(2.8 1.1)" opacity=".6"/><use href="#brine" transform="translate(646 325) scale(0.3 0.5)" opacity=".8"/><use href="#brine" transform="translate(190 324) scale(2.8 0.7)" opacity=".8"/><use href="#brine" transform="translate(983 264) scale(1.9 0.4)" opacity=".5"/><use href="#brine" transform="translate(460 381) scale(3.2 0.7)" opacity=".4"/><use href="#brine" transform="translate(604 257) scale(2.5 1.0)" opacity=".8"/><use href="#brine" transform="translate(996 301) scale(1.9 0.9)" opacity=".9"/><use href="#brine" transform="translate(158 362) scale(2.6 0.6)" opacity=".5"/><use href="#brine" transform="translate(989 326) scale(2.8 0.6)" opacity=".7"/><use href="#brine" transform="translate(1225 252) scale(3.2 1.4)" opacity=".8"/><use href="#brine" transform="translate(109 329) scale(3.2 1.2)" opacity=".4"/><use href="#brine" transform="translate(1138 304) scale(2.1 0.8)" opacity=".7"/><use href="#brine" transform="translate(352 299) scale(1.1 0.9)" opacity=".7"/><use href="#brine" transform="translate(919 396) scale(0.4 1.1)" opacity=".3"/><use href="#brine" transform="translate(1071 247) scale(0.8 1.2)" opacity=".4"/><use href="#brine" transform="translate(920 363) scale(1.6 1.1)" opacity=".4"/><use href="#brine" transform="translate(1098 385) scale(1.7 1.0)" opacity=".2"/><use href="#brine" transform="translate(602 312) scale(0.7 0.3)" opacity=".9"/><use href="#brine" transform="translate(690 329) scale(0.8 0.3)" opacity=".6"/><use href="#brine" transform="translate(201 377) scale(2.3 1.4)" opacity=".2"/><use href="#brine" transform="translate(56 273) scale(1.7 1.4)" opacity=".6"/><use href="#brine" transform="translate(1253 297) scale(2.6 0.4)" opacity=".2"/><use href="#brine" transform="translate(932 382) scale(2.8 0.6)" opacity=".2"/><use href="#brine" transform="translate(819 276) scale(1.5 0.3)" opacity=".2"/><use href="#brine" transform="translate(385 382) scale(1.0 0.7)" opacity=".7"/><use href="#brine" transform="translate(711 384) scale(2.0 0.9)" opacity=".8"/><use href="#brine" transform="translate(15 379) scale(2.6 0.8)" opacity=".3"/><use href="#brine" transform="translate(68 405) scale(2.5 0.7)" opacity=".7"/><use href="#brine" transform="translate(658 275) scale(1.2 0.5)" opacity=".5"/><use href="#brine" transform="translate(1012 317) scale(1.6 0.4)" opacity=".6"/><use href="#brine" transform="translate(511 263) scale(2.3 0.9)" opacity=".6"/><use href="#brine" transform="translate(410 368) scale(1.3 0.5)" opacity=".5"/><use href="#brine" transform="translate(1033 391) scale(0.6 0.7)" opacity=".3"/><use href="#brine" transform="translate(892 357) scale(1.8 0.9)" opacity=".4"/><use href="#brine" transform="translate(1145 281) scale(0.7 1.2)" opacity=".7"/><use href="#brine" transform="translate(1010 317) scale(3.2 0.9)" opacity=".3"/><use href="#brine" transform="translate(1263 305) scale(0.7 1.4)" opacity=".4"/><use href="#brine" transform="translate(482 354) scale(1.9 0.8)" opacity=".9"/><use href="#brine" transform="translate(1027 277) scale(1.1 0.6)" opacity=".9"/><use href="#brine" transform="translate(513 373) scale(0.8 0.8)" opacity=".2"/><use href="#brine" transform="translate(1301 276) scale(1.2 1.0)" opacity=".3"/><use href="#brine" transform="translate(881 267) scale(3.0 1.1)" opacity=".8"/><use href="#brine" transform="translate(499 288) scale(0.4 0.7)" opacity=".3"/><use href="#brine" transform="translate(590 331) scale(3.1 1.0)" opacity=".7"/><use href="#brine" transform="translate(304 283) scale(2.5 0.7)" opacity=".6"/><use href="#brine" transform="translate(785 328) scale(3.1 1.2)" opacity=".4"/><use href="#brine" transform="translate(893 271) scale(3.2 1.3)" opacity=".6"/><use href="#brine" transform="translate(485 300) scale(0.8 1.1)" opacity=".7"/><use href="#brine" transform="translate(893 341) scale(1.0 0.4)" opacity=".6"/><use href="#brine" transform="translate(828 410) scale(0.8 0.8)" opacity=".2"/><use href="#brine" transform="translate(72 390) scale(2.0 0.3)" opacity=".7"/><use href="#brine" transform="translate(1331 370) scale(1.4 0.9)" opacity=".6"/><use href="#brine" transform="translate(619 360) scale(3.0 0.5)" opacity=".8"/><use href="#brine" transform="translate(436 293) scale(0.8 0.8)" opacity=".5"/><use href="#brine" transform="translate(471 407) scale(2.8 0.9)" opacity=".3"/><use href="#brine" transform="translate(932 295) scale(1.3 1.4)" opacity=".4"/><use href="#brine" transform="translate(1196 368) scale(2.5 1.0)" opacity=".3"/><use href="#brine" transform="translate(268 305) scale(3.0 0.9)" opacity=".8"/><use href="#brine" transform="translate(466 347) scale(1.4 1.0)" opacity=".7"/><use href="#brine" transform="translate(489 328) scale(3.2 0.9)" opacity=".5"/><use href="#brine" transform="translate(355 371) scale(0.2 1.0)" opacity=".3"/><use href="#brine" transform="translate(832 368) scale(0.5 0.5)" opacity=".9"/><use href="#brine" transform="translate(62 312) scale(1.7 0.5)" opacity=".5"/><use href="#brine" transform="translate(321 310) scale(0.6 0.3)" opacity=".3"/><use href="#brine" transform="translate(596 357) scale(0.3 0.4)" opacity=".6"/><use href="#brine" transform="translate(1254 410) scale(1.0 1.1)" opacity=".6"/><use href="#brine" transform="translate(1325 341) scale(1.8 0.7)" opacity=".2"/><use href="#brine" transform="translate(1326 252) scale(2.4 1.1)" opacity=".6"/></g>
+<g fill="#ffdb8a"><path d="M832 244h94l-10 2h-70Z" opacity=".3"/><path d="M810 250h23l-10 2h-70Z" opacity=".5"/><path d="M863 256h94l-10 2h-70Z" opacity=".5"/><path d="M839 262h43l-10 2h-70Z" opacity=".7"/><path d="M887 268h21l-10 2h-70Z" opacity=".5"/><path d="M853 274h77l-10 2h-70Z" opacity=".6"/><path d="M858 280h118l-10 2h-70Z" opacity=".6"/><path d="M854 286h44l-10 2h-70Z" opacity=".3"/><path d="M824 292h119l-10 2h-70Z" opacity=".3"/><path d="M856 298h82l-10 2h-70Z" opacity=".4"/><path d="M852 304h30l-10 2h-70Z" opacity=".7"/><path d="M829 310h26l-10 2h-70Z" opacity=".3"/><path d="M850 316h30l-10 2h-70Z" opacity=".8"/><path d="M841 322h34l-10 2h-70Z" opacity=".8"/><path d="M875 328h86l-10 2h-70Z" opacity=".6"/><path d="M894 334h102l-10 2h-70Z" opacity=".5"/><path d="M898 340h91l-10 2h-70Z" opacity=".3"/><path d="M888 346h33l-10 2h-70Z" opacity=".6"/><path d="M872 352h55l-10 2h-70Z" opacity=".8"/><path d="M862 358h54l-10 2h-70Z" opacity=".7"/><path d="M858 364h86l-10 2h-70Z" opacity=".3"/><path d="M845 370h27l-10 2h-70Z" opacity=".6"/></g>
+<path fill="url(#rock)" d="M931 265l52-12 20-15 50-11 34-34 48-9 51 9 35-22 40-7 99-43v167l-124-3-45 9-60-6-58-14-47-3Z"/>
+<path fill="#268572" d="M980 255l18-18 50-13 42-39 79-11 55-7 41-42 95-25v75l-125 18-82 1-82 21-15 22Z"/>
+<path fill="#87ad68" d="M983 250l22-16 44-13 40-39 124-8 23-15 29-28 95-32v26l-83 16-26 25-36 12-50 3-74 12-30 35Z"/>
+<path fill="#488883" d="M1083 215l-14 44-38 7 16-25 12-6zm36-5-22 35 7 15 39-28-3-17 43-18z"/>
+<g><use href="#tree" transform="translate(1090 179) scale(0.8)"/><use href="#tree" transform="translate(1080 179) scale(2.2)"/><use href="#tree" transform="translate(1208 179) scale(1.1)"/><use href="#tree" transform="translate(1218 179) scale(1.8)"/><use href="#tree" transform="translate(1228 177) scale(1.8)"/><use href="#tree" transform="translate(1238 172) scale(2.2)"/><use href="#tree" transform="translate(1248 167) scale(0.9)"/><use href="#tree" transform="translate(1258 163) scale(2.3)"/><use href="#tree" transform="translate(1268 158) scale(1.0)"/><use href="#tree" transform="translate(1278 153) scale(2.2)"/><use href="#tree" transform="translate(1288 148) scale(1.7)"/><use href="#tree" transform="translate(1298 143) scale(1.1)"/><use href="#tree" transform="translate(1308 139) scale(1.2)"/><use href="#tree" transform="translate(1318 134) scale(1.0)"/><use href="#tree" transform="translate(1328 129) scale(1.8)"/><use href="#tree" transform="translate(1338 124) scale(0.9)"/><use href="#tree" transform="translate(1348 119) scale(1.2)"/><use href="#tree" transform="translate(1358 115) scale(1.4)"/></g>
+<g id="tower">
+<path fill="#fff6d8" d="M1101 185l12-95h30l13 95Z"/><path fill="#e3bc8a" d="M1130 90h13l13 95h-22Z"/>
+<path fill="#f55334" d="M1109 119h38l4 27h-45Zm-7 52h52l2 15h-56z"/>
+<path fill="#b83e2c" d="M1132 119h15l4 27h-18Zm2 52h20l2 15h-22z"/>
+<path stroke="#123749" stroke-width="3" d="M1128 43v19m-27 19h53m-51 10V81m48 10V81m-34 0v12m23 0v12"/>
+<path fill="#153e50" d="M1102 88h52v6h-52zm11-24h30v25h-30zm-5 2 20-16 20 16zM1119 102h6v10h-6zm-3 50h6v12h-6z"/>
+<path fill="#ffcc64" d="M1117 70h8v14h-8zm12 0h9v14h-9z"/>
+<path fill="#f75832" d="M1106 65l22-15 18 15Z"/><path fill="#ffffdb" opacity=".35" d="M1117 70v13L850 115V38Z"/>
+<path fill="#fff4cc" d="M1153 184v-24l16-10 30 11v21Z"/><path fill="#ea5333" d="M1148 163l19-17h21l17 17h-22l-15-11-12 11z"/><path fill="#16465a" d="M1165 167h7v17h-7zm15 0h8v7h-8z"/>
+</g>
+<path d="M0 234l94-12 109 13 66 14-69 8L0 271Z" fill="#326e74"/>
+<g fill="#123e53">
+<path d="M0 224l59 9 16 28 80-2 31 33 34 8L0 310Z"/>
+<path d="M2 257h289v13H0zM24 234h264v3H24zM31 230h4v38h-4zm50 0h4v33h-4zm51 0h4v33h-4zm51 0h4v33h-4zm51 0h4v33h-4zm49 0h4v33h-4z"/>
+<path stroke="#133e51" stroke-width="8" d="M63 265v51m60-51v44m50-44v41m50-41v36m53-36v31m-53-3 35-26m-86 24 32-24"/>
+<path stroke="#ffd287" stroke-width="4" d="M0 255h291"/>
+</g>
+<g class="birds"><use href="#gull" x="686" y="89"/><use href="#gull" transform="translate(734 49) scale(.7)"/><use href="#gull" transform="translate(665 51) scale(.5)"/><use href="#gull" transform="translate(1006 115) scale(.65)"/></g>
+<path d="M222 319 Q651 391 1122 310" stroke="#fff8da" stroke-dasharray="6 9" stroke-width="2.7" fill="none"/>
+<g fill="#102f46" stroke="#fffbeb" stroke-width="4"><circle cx="222" cy="319" r="8"/><circle cx="1122" cy="310" r="8"/></g>
+<g id="ship" transform="translate(653 322)"><g class="bob">
+<path fill="#DDF7DE" d="M-209 7l104-8 143-18 42 10 48 6-50 3-47 4-130-2-20 5-59 1 70-6z"/>
+<path stroke="#173b51" stroke-width="3" d="M17-53v-56m-11 19h22M-64-40v-46m-6 11h12"/>
+<path d="M15-106l-29-4 3 10 26 4Z" fill="#e94b28"/>
+<path d="M-63-73l18 36h18l-15-36Z" fill="#f65b32"/><path d="M-65-77l3 8h22l-3-8Z" fill="#153e51"/>
+<path d="M-90-25v-20h69l5-15h16l-3-14h46l12 18 19 30Z" fill="#fff9e5"/>
+<path fill="#163e4e" d="M-6-75h52l2 4H-5zm11 8h13v9H5zm17 0h13v9H22zm17 0h6l5 9H39zM-91-47h156v3H-91z"/>
+<path fill="url(#windows)" d="M-83-40H61v10H-83z"/>
+<path fill="#fef0cf" d="M-105-29H88v8h-193Z"/>
+<path d="M-112-26l150 1 77-12Q102-5 83 0H-94Z" fill="#11394e"/>
+<path d="M-102-10H100l-9 9h-185Z" fill="#fa522d"/>
+<path d="M-111-26H40l74-11" fill="none" stroke="#fc7242" stroke-width="3"/>
+<path d="M-78-18H37" stroke="#fff2cf" stroke-width="3" stroke-dasharray="4 9"/>
+<path fill="#f9f7df" d="M-154 1l83-3 50 2 42-2 41 2 17-5 9 1 23-8-9 8 32 1-76 8-53-2-65 2Z"/>
+</g></g>
+<rect width="100%" height="100%" filter="url(#print)" opacity=".085" style="mix-blend-mode:multiply;pointer-events:none"/>
+</svg>
+<div class="maplabel"><div class="tag">Passage 042 &nbsp; / &nbsp; Stellar</div><h1>North Pier<br><span>→</span> Gull Island</h1></div>
+<div class="route"><b>North Pier</b><b id="mode">Stellar Testnet</b><b>Gull Island</b></div></div>
+<div class="tool"><div><h2>One grant, two crossings.</h2><p>The rider can claim each fare in time. The sponsor can reclaim what’s left.</p></div>
+<div class="switch"><button id="record" aria-pressed="true">Ledger replay</button><button id="lab" aria-pressed="false">Try a scenario</button></div></div>
+<section class="control"><button id="play" aria-label="Play journey" title="Play journey"></button><div class="elapsed"><time id="tick"></time><small>of 180 sec</small></div>
+<div class="track"><input type="range" aria-label="Time since issue, seconds" min="0" max="180" value="70" id="clock" step="1"><div class="row" id="jumps"></div></div></section>
 <div class="trip" id="legs" aria-live="polite"></div>
-<section class="line"><div class="row"><label for="clock" class="eyebrow">Time since issue</label><time id="tick"></time></div>
-<input type="range" min="0" max="180" value="70" id="clock" step="1">
-<div class="row" id="jumps"></div><p id="hint"></p></section>
-<div class="row proof"><h2>Ledger receipts</h2><button id="verify" class="dark">Check Horizon ↗</button></div>
+<p id="hint"></p><div class="row proof"><h2>Ledger receipts</h2><button id="verify" class="dark">Check Horizon ↗</button></div>
 <div class="links" id="links"></div><p id="notice" role="status">Recorded on Stellar Testnet. Use the Python verifier for full operation and predicate checks.</p>
-<footer><a href="https://github.com/tang-vu/ferry-window">Source &amp; CLI</a><a href="ferry.mp4">Watch the 49s demo ↗</a><span>Demo route · Test XLM only</span></footer>
+<footer><a href="https://github.com/tang-vu/ferry-window">Source &amp; CLI</a><a href="live.html#audit">Inspect three signed journeys ↗</a><a href="ferry.mp4">Watch the demo ↗</a><span>Demo route · Test XLM only</span></footer>
 </main>
 <script>
 const proof={
@@ -68,11 +154,28 @@ const proof={
 const $=id=>document.getElementById(id), clock=$('clock');
 const historyLog=[{at:15,by:"Rider"},{at:170,by:"Sponsor"}];
 let lab=false, actions=[];
-const events=[[0,'Issue'],[15,'Rider claims'],[65,'Return opens'],[155,'Return expires'],[170,'Recovery']];
-function jump(seconds){clock.value=seconds;render()}
+const events=[[0,'Issue'],[15,'Rider claims'],[65,'Return opens'],[120,'Outbound closes'],[155,'Return expires'],[170,'Recovery']];
+let playId
+function stop(){clearInterval(playId);playId=null;$('play').className='';$('play').setAttribute('aria-label','Play journey');$('play').title='Play journey'}
+function jump(seconds){stop();clock.value=seconds;render()}
+$('play').onclick=()=>{
+ if(playId){stop();return}
+ if(+clock.value>=180)jump(+clock.min)
+ $('play').className='running';$('play').setAttribute('aria-label','Pause journey');$('play').title='Pause journey'
+ playId=setInterval(()=>{clock.value=+clock.value+1;render(true);if(+clock.value===180)stop()},112)
+}
+function sail(t){
+ const svg=document.querySelector('.vista'),phone=window.innerWidth<=600
+ svg.setAttribute('viewBox',phone?'533 0 691 410':'0 0 1360 410')
+ const progress=Math.max(0,Math.min(1,(t-10)/128))
+ const x=phone?700+progress*344:316+progress*684
+ $('ship').setAttribute('transform','translate('+x+' '+(303+20*Math.sin(progress*Math.PI))+')')
+ clock.style.setProperty('--t',100*(t-Number(clock.min))/Math.max(1,180-Number(clock.min))+'%')
+}
+window.addEventListener('resize',()=>sail(+clock.value))
 function mode(v){lab=v;actions=[];clock.min=0;jump(v?0:70)}
-function render(){
- const t=Number(clock.value);
+function render(playing=false){
+ const t=Number(clock.value);sail(t); $('tick').textContent='+'+t+'s';if(playing&&![0,15,65,120,155,170,180].includes(t))return;
  $('record').setAttribute('aria-pressed',!lab);$('lab').setAttribute('aria-pressed',lab);
  $('tick').textContent='+'+t+'s';
  $('mode').textContent=lab?'SIMULATION · NO TRANSACTIONS':'24 DEC 2026 · TEST XLM';
@@ -80,14 +183,16 @@ function render(){
  proof.legs.forEach(([name,amount,start,end],i)=>{
   const done=(lab?actions:historyLog)[i],settled=done&&done.at<=t;
   const who=t<start?null:t<end?'Rider':'Sponsor';
-  const status=settled?(done.by==='Rider'?'Claimed by rider':'Reclaimed by sponsor')+' · +'+done.at+'s':who?who+' can claim':'Locked · opens at +'+start+'s';
+
   const card=document.createElement('article');
-  card.innerHTML='<div class="row"><small>0'+(i+1)+' / '+name+'</small><small>['+start+'s, '+end+'s)</small></div><div class="row"><strong>'+amount+' XLM</strong><span class="status '+((settled?done.by:who)==='Sponsor'?'back':!who?'wait':'')+'">'+status+'</span></div>';
-  if(lab&&!settled&&who){const btn=document.createElement('button');btn.textContent=who==='Rider'?'Claim as rider':'Recover as sponsor';btn.onclick=()=>{actions[i]={at:t,by:who};clock.min=t;render()};card.append(btn)}
+  const tone=(settled?done.by:who)==='Sponsor'?'back':!who?'wait':''
+  const state=settled?(done.by==='Rider'?'Rider claimed':'Sponsor recovered'):who?who+' can claim':'Locked'
+  card.innerHTML='<div class="ticketbody"><div class="leg"><small><span>0'+(i+1)+' &nbsp; / &nbsp;</span>'+name+'</small><span class="status '+tone+'">'+state+'</span></div><div class="leg"><strong>'+amount+' <em>test XLM</em></strong></div><p>Rider window &nbsp; +'+start+'s to +'+end+'s'+(settled?' &nbsp; · &nbsp; Settled +'+done.at+'s':'')+'</p></div><div class="stub" aria-hidden="true"><div class="barcode"></div><small>042 / 0'+(i+1)+'</small></div>'
+  if(lab&&!settled&&who){const btn=document.createElement('button');btn.textContent=who==='Rider'?'Claim as rider':'Recover as sponsor';btn.onclick=()=>{stop();actions[i]={at:t,by:who};clock.min=t;render()};card.firstChild.append(btn)}
   $('legs').append(card);
  });
- for(const [sec,label] of events){
-  const btn=document.createElement('button');btn.textContent='+'+sec+'s '+(lab?'':label);btn.disabled=sec<Number(clock.min);btn.onclick=()=>jump(sec);$('jumps').append(btn);
+ for(let [sec,label] of events){if(lab&&(sec===15||sec===170))label='';
+  const btn=document.createElement('button');btn.innerHTML='+'+sec+'s <span>'+label+'</span>';btn.setAttribute('aria-label',label+' at '+sec+' seconds');if(events.filter(e=>e[0]<=t).at(-1)[0]===sec)btn.className='on';btn.disabled=sec<Number(clock.min);btn.onclick=()=>jump(sec);$('jumps').append(btn);
  }
  if(lab){const reset=document.createElement('button');reset.textContent='Reset';reset.onclick=()=>mode(true);$('jumps').append(reset)}
  $('hint').textContent=lab?'Claim a leg or let its window lapse. Time cannot go back past a claim. Reset to start again.':'Drag to replay. At +155s the sponsor becomes eligible. Recovery takes a separate transaction at +170s.';
@@ -103,5 +208,5 @@ $('verify').onclick=async()=>{
  }catch{$('notice').textContent='Horizon did not return all three transactions. Testnet history can expire. Inspect ledger.json offline.'}
  finally{$('verify').disabled=false}
 };
-clock.oninput=render;$('record').onclick=()=>mode(false);$('lab').onclick=()=>mode(true);render();
+clock.oninput=()=>{stop();render()};$('record').onclick=()=>mode(false);$('lab').onclick=()=>mode(true);render();
 </script></body></html>
